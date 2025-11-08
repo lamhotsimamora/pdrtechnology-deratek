@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lamhot Simamora | Fullstack Developer</title>
+  <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to bottom right, #0f172a, #1e1b4b);
+      color: #f8fafc;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #7c3aed, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="flex justify-between items-center px-8 py-6 bg-gray-900/80 backdrop-blur-md shadow-lg sticky top-0 z-50">
+      <h1 class="text-2xl font-bold gradient-text">Lamhot Simamora</h1>
+      <nav class="space-x-6 hidden md:block">
+        <a href="#about" class="hover:text-cyan-400">About</a>
+        <a href="#skills" class="hover:text-cyan-400">Skills</a>
+        <a href="#projects" class="hover:text-cyan-400">Projects</a>
+        <a href="#company" class="hover:text-cyan-400">Company</a>
+        <a href="#contact" class="hover:text-cyan-400">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="flex flex-col md:flex-row items-center justify-between px-8 py-24">
+      <div class="max-w-xl">
+        <h2 class="text-5xl font-extrabold mb-4 gradient-text">Fullstack Developer</h2>
+        <p class="text-gray-300 mb-6">I build scalable backend systems and elegant frontend interfaces using modern technologies. Passionate about clean code, performance, and user experience.</p>
+        <a href="#projects" class="px-6 py-3 bg-gradient-to-r from-purple-600 to-cyan-400 text-white font-semibold rounded-lg hover:opacity-90 transition">View My Work</a>
+      </div>
+      <div class="mt-10 md:mt-0 flex space-x-6">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="VueJS" class="w-16 md:w-20 animate-bounce" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Laravel.svg/1154px-Laravel.svg.png" alt="Laravel" class="w-16 md:w-20 animate-bounce delay-100" />
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP" class="w-16 md:w-20 animate-bounce delay-200" />
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="NodeJS" class="w-16 md:w-20 animate-bounce delay-300" />
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="px-8 py-16 bg-gray-900/70 rounded-3xl mx-4 my-10 shadow-lg">
+      <h3 class="text-3xl font-bold mb-6 gradient-text">About Me</h3>
+      <p class="text-gray-200 max-w-3xl">I'm a passionate fullstack developer with expertise in both frontend and backend development. I enjoy creating applications that are fast, secure, and user-friendly. My goal is to deliver impactful and scalable digital solutions.</p>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="px-8 py-16">
+      <h3 class="text-3xl font-bold mb-10 gradient-text">Skills</h3>
+      <div class="grid md:grid-cols-3 gap-10">
+        <div class="bg-gray-900/80 p-6 rounded-2xl shadow-lg hover:scale-105 transform transition">
+          <h4 class="text-xl font-semibold mb-4 text-cyan-300">Backend Development</h4>
+          <ul class="space-y-2 text-gray-200">
+            <li>PHP</li>
+            <li>Laravel</li>
+            <li>Node.js</li>
+            <li>Python</li>
+            <li>Golang</li>
+            <li>C# (.NET, ASP.NET, VB.NET)</li>
+          </ul>
+        </div>
+        <div class="bg-gray-900/80 p-6 rounded-2xl shadow-lg hover:scale-105 transform transition">
+          <h4 class="text-xl font-semibold mb-4 text-cyan-300">Database</h4>
+          <ul class="space-y-2 text-gray-200">
+            <li>MySQL</li>
+            <li>SQLite</li>
+            <li>PostgreSQL</li>
+            <li>MongoDB</li>
+            <li>Redis</li>
+            <li>SQL Server</li>
+          </ul>
+        </div>
+        <div class="bg-gray-900/80 p-6 rounded-2xl shadow-lg hover:scale-105 transform transition">
+          <h4 class="text-xl font-semibold mb-4 text-cyan-300">Frontend Development</h4>
+          <ul class="space-y-2 text-gray-200">
+            <li>HTML5, CSS3</li>
+            <li>JavaScript</li>
+            <li>Vue.js 2</li>
+            <li>React.js</li>
+            <li>jQuery</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="px-8 py-16 bg-gray-900/70 rounded-3xl mx-4 my-10 shadow-lg">
+      <h3 class="text-3xl font-bold mb-10 gradient-text">Projects</h3>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div v-for="(project, index) in projects" :key="index" class="bg-gray-800/80 p-6 rounded-2xl shadow-lg hover:scale-105 transform transition">
+          <img :src="project.image" alt="Project Image" class="rounded-xl mb-4 w-full h-40 object-cover" />
+          <h4 class="text-xl font-semibold mb-2 text-cyan-300">{{ project.title }}</h4>
+          <p class="text-gray-400 text-sm">{{ project.desc }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Company -->
+    <section id="company" class="px-8 py-16 bg-gray-900/70 rounded-3xl mx-4 my-10 shadow-lg text-center">
+      <h3 class="text-3xl font-bold mb-6 gradient-text">Company</h3>
+      <div class="text-gray-300 space-y-3">
+        <p><strong>Nama:</strong> PT Debata Raja Teknologi</p>
+        <p><strong>Alamat:</strong> Sarolangun, Jambi</p>
+        <p><strong>NIB:</strong> 2108240112128</p>
+        <p><strong>Nomor AHU:</strong> AHU-048565.AH.01.30.Tahun 2024</p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="px-8 py-16 text-center">
+      <h3 class="text-3xl font-bold mb-6 gradient-text">Contact Me</h3>
+      <div class="text-gray-300 space-y-3 mb-8">
+        <p><strong>Alamat:</strong> Desa Sei Pelakar Bathin 8, Sarolangun, Jambi, Indonesia 37480</p>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/6281399453242" class="text-cyan-400 hover:underline">081399453242</a></p>
+        <p><strong>Email:</strong> <a href="mailto:pdrtechnology93@gmail.com" class="text-cyan-400 hover:underline">pdrtechnology93@gmail.com</a></p>
+        <p><strong>Youtube:</strong> <a href="https://www.youtube.com/@pdrtechnology" target="_blank" class="text-cyan-400 hover:underline">@pdrtechnology</a></p>
+        <p><strong>GitHub:</strong> <a href="https://www.github.com/lamhotsimamora" target="_blank" class="text-cyan-400 hover:underline">github.com/lamhotsimamora</a></p>
+      </div>
+      <a href="mailto:pdrtechnology93@gmail.com" class="px-6 py-3 bg-gradient-to-r from-purple-600 to-cyan-400 text-white font-semibold rounded-lg hover:opacity-90 transition">Get In Touch</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900/80 py-6 text-center text-gray-400">
+      © 2025 Lamhot Simamora. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    new Vue({
+      el: '#app',
+      data: {
+        projects: [
+          { title: 'Aplikasi Generate Voucher Hotspot Mikrotik', desc: 'Generate otomatis username & password hotspot berbasis PHP dan MikroTik API.', image: 'https://fastly.picsum.photos/id/5/5000/3334.jpg?hmac=R_jZuyT1jbcfBlpKFxAb0Q3lof9oJ0kREaxsYV3MgCc' },
+          { title: 'CMS Sekolah', desc: 'Sistem manajemen konten untuk sekolah dengan fitur berita, galeri, dan data akademik.', image: 'https://fastly.picsum.photos/id/5/5000/3334.jpg?hmac=R_jZuyT1jbcfBlpKFxAb0Q3lof9oJ0kREaxsYV3MgCc' },
+          { title: 'SIMRS', desc: 'Sistem Informasi Manajemen Rumah Sakit berbasis web.', image: 'https://fastly.picsum.photos/id/5/5000/3334.jpg?hmac=R_jZuyT1jbcfBlpKFxAb0Q3lof9oJ0kREaxsYV3MgCc' },
+          { title: 'Garuda Javascript Library', desc: 'Library JavaScript ringan buatan sendiri untuk DOM dan AJAX.', image: 'https://fastly.picsum.photos/id/5/5000/3334.jpg?hmac=R_jZuyT1jbcfBlpKFxAb0Q3lof9oJ0kREaxsYV3MgCc' }
+        ]
+      }
+    });
+  </script>
+</body>
+</html>
